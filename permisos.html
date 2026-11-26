@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permisos y licencias</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand navbar-glass">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">
+        <i class="bi bi-clock-history me-2"></i>Control de Asistencia
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="index.html"><i class="bi bi-fingerprint me-1"></i>Marcación</a>
+        <a class="nav-link" href="empleados.html"><i class="bi bi-people me-1"></i>Empleados</a>
+        <a class="nav-link" href="reportes.html"><i class="bi bi-table me-1"></i>Reportes</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h2 class="page-title mb-3">Solicitudes de permisos y licencias</h2>
+
+    <!-- Filtros -->
+    <div class="card panel mb-3">
+      <div class="card-body">
+        <form id="filtros" class="row g-3 align-items-end">
+          <div class="col-6 col-md-3">
+            <label for="estado" class="form-label small fw-semibold text-secondary">Estado</label>
+            <select id="estado" class="form-select">
+              <option value="Pendiente" selected>Pendientes</option>
+              <option value="Aprobado">Aprobadas</option>
+              <option value="Rechazado">Rechazadas</option>
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="dni" class="form-label small fw-semibold text-secondary">DNI</label>
+            <input id="dni" type="text" class="form-control" maxlength="8" inputmode="numeric" placeholder="12345678">
+          </div>
+          <div class="col-12 col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-search me-1"></i>Filtrar</button>
+            <button type="button" id="btnLimpiar" class="btn btn-outline-secondary" title="Limpiar filtros">
+              <i class="bi bi-arrow-counterclockwise"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="aviso" class="d-none mb-3" role="alert"></div>
+
+    <!-- Tabla -->
+    <div class="card panel">
+      <div class="table-responsive">
+        <table class="table table-hover table-reporte mb-0">
+          <thead>
+            <tr>
+              <th>Empleado</th>
+              <th>Tipo y motivo</th>
+              <th>Fechas</th>
+              <th>Solicitada</th>
+              <th>Estado</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="6" class="text-center text-muted py-4">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ventana para aprobar o rechazar -->
+  <div class="modal fade" id="modalResolver" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4">
+        <form id="formResolver" novalidate>
+          <div class="modal-header border-0">
+            <h5 id="tituloResolver" class="modal-title fw-semibold"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <p id="resumenResolver" class="text-secondary"></p>
+            <label for="comentario" class="form-label small fw-semibold text-secondary">Comentario (opcional)</label>
+            <textarea id="comentario" class="form-control" rows="3" maxlength="255"></textarea>
+            <div id="avisoResolver" class="d-none" role="alert"></div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+            <button id="btnConfirmar" type="submit" class="btn btn-primary">Confirmar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script>Sesion.protegerAdmin();</script>
+  <script src="js/nav.js"></script>
+  <script src="js/permisos.js"></script>
+</body>
+</html>

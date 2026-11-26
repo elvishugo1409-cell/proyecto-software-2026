@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar o verificar</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand navbar-glass">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">
+        <i class="bi bi-clock-history me-2"></i>Control de Asistencia
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="index.html"><i class="bi bi-fingerprint me-1"></i>Marcación</a>
+        <a class="nav-link" href="empleados.html"><i class="bi bi-people me-1"></i>Empleados</a>
+        <a class="nav-link" href="reportes.html"><i class="bi bi-table me-1"></i>Reportes</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="marcacion-wrap">
+    <div class="card card-marcacion" style="max-width: 520px;">
+
+      <div class="card-reloj">
+        <i class="bi bi-patch-check display-4"></i>
+        <div class="fs-4 fw-bold mt-2">Consultar o verificar</div>
+        <div class="mt-1 opacity-75">Estado de tu solicitud o validez de una resolución</div>
+      </div>
+
+      <div class="card-cuerpo">
+        <form id="formVerificar" novalidate>
+          <div class="mb-3">
+            <label for="numero" class="form-label small fw-semibold text-secondary">
+              Número de solicitud o de resolución
+            </label>
+            <input id="numero" type="text" class="form-control form-control-lg" maxlength="12"
+                   placeholder="12  o  0007-2026" autocomplete="off" autofocus>
+            <div class="form-text">
+              El número de solicitud te lo dieron al enviarla (ejemplo: 12).
+              El de la resolución aparece en el documento (ejemplo: 0007-2026).
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="dni" class="form-label small fw-semibold text-secondary">DNI del trabajador</label>
+            <input id="dni" type="text" class="form-control form-control-lg" maxlength="8"
+                   inputmode="numeric" placeholder="12345678">
+          </div>
+
+          <button id="btnVerificar" type="submit" class="btn btn-marcar btn-entrada w-100">
+            <i class="bi bi-search me-2"></i>Consultar
+          </button>
+        </form>
+
+        <div id="resultado" class="d-none" role="alert"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/verificar.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reloj de asistencia</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="terminal-body">
+
+  <main class="reloj-wrap">
+    <div class="reloj-card">
+
+      <div class="reloj-cabecera">
+        <div class="reloj-institucion"><i class="bi bi-clock-history me-2"></i>Control de Asistencia</div>
+        <div id="reloj" class="reloj-hora">--:--:--</div>
+        <div id="fecha" class="reloj-fecha"></div>
+      </div>
+
+      <div class="reloj-cuerpo">
+
+        <!-- Marcación -->
+        <div id="vistaMarcar">
+          <label for="dni" class="reloj-etiqueta">Ingresa tu DNI</label>
+          <input id="dni" type="text" class="form-control reloj-dni" maxlength="8"
+                 inputmode="none" autocomplete="off" placeholder="--------" autofocus>
+
+          <div id="teclado" class="teclado">
+            <button type="button" data-tecla="1">1</button>
+            <button type="button" data-tecla="2">2</button>
+            <button type="button" data-tecla="3">3</button>
+            <button type="button" data-tecla="4">4</button>
+            <button type="button" data-tecla="5">5</button>
+            <button type="button" data-tecla="6">6</button>
+            <button type="button" data-tecla="7">7</button>
+            <button type="button" data-tecla="8">8</button>
+            <button type="button" data-tecla="9">9</button>
+            <button type="button" data-tecla="borrar" aria-label="Borrar"><i class="bi bi-backspace"></i></button>
+            <button type="button" data-tecla="0">0</button>
+            <button type="button" data-tecla="limpiar" aria-label="Limpiar todo">C</button>
+          </div>
+
+          <div class="reloj-botones">
+            <button id="btnEntrada" type="button" class="btn btn-marcar btn-entrada">
+              <i class="bi bi-box-arrow-in-right me-2"></i>ENTRADA
+            </button>
+            <button id="btnSalida" type="button" class="btn btn-marcar btn-salida">
+              <i class="bi bi-box-arrow-right me-2"></i>SALIDA
+            </button>
+          </div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="vistaResultado" class="text-center d-none">
+          <div id="resIcono" class="res-icono"></div>
+          <div id="resTitulo" class="fs-4 fw-bold mt-2"></div>
+          <div id="resTexto" class="text-secondary"></div>
+          <div id="resHora" class="res-hora my-2"></div>
+          <div class="res-barra"><span id="resBarra"></span></div>
+        </div>
+
+      </div>
+
+      <div class="reloj-pie">
+        Solicitudes y consultas de permisos: <strong id="direccion"></strong>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>
